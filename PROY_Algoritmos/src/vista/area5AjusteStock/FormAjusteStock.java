@@ -453,7 +453,6 @@ public class FormAjusteStock extends javax.swing.JFrame {
             }
             
             new FormCategoria(categoria, productos).setVisible(true);
-            this.dispose();
         } catch (Exception e) {
             Mensajes.error(e.getMessage());
         }
