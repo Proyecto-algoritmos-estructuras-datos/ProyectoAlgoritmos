@@ -18,6 +18,7 @@ import vista.area6Compras.FormCompras;
 import vista.area7ListaDeEspera.FormEnEspera;
 import vista.area8Garantia.FormGarantia;
 import vista.area9Administracion.FormAdministracion;
+import java.time.format.DateTimeFormatter;
 
 
 public class FormHistorial extends javax.swing.JFrame {
@@ -29,10 +30,8 @@ public class FormHistorial extends javax.swing.JFrame {
     private final MovimientoInventarioController movControl = new MovimientoInventarioController();
     private ListaEnlazadaDoble listaDoblePaginada;
     
-// Paginación 
-    
-    
-    
+    private static final DateTimeFormatter FORMATO_FECHA =DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+// Paginación
 private void cargarYPaginarMovimientos() {
     try {
         List<MovimientoInventario> todosLosMovimientos = movControl.verTodosLosMovimientos();
@@ -67,7 +66,7 @@ private void actualizarTabla(List<MovimientoInventario> listaPagina) {
             m.getMotivo() != null ? m.getMotivo() : "-",    
             m.getIdCompra() != null ? m.getIdCompra() : "-",
             m.getIdVenta() != null ? m.getIdVenta() : "-",
-            m.getFechaMovimiento() != null ? m.getFechaMovimiento().toString() : ""
+            m.getFechaMovimiento() != null ? m.getFechaMovimiento().format(FORMATO_FECHA) : ""
         };
         modeloHistorial.addRow(fila);
     }
