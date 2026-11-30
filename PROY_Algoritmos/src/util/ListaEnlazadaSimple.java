@@ -33,7 +33,7 @@ public class ListaEnlazadaSimple {
         tamanio++;
     }
 
-    // BÚSQUEDA por ID: devuelve el NODO (el formulario lo necesita para poder seguir avanzando)
+    // BÚSQUEDXA por ID: devuelve el NODO (el formulario lo necesita para poder seguir avanzando)
     public NodoEnlazadoSimple buscarNodoPorId(int id) {
         NodoEnlazadoSimple actual = cabeza;
         while (actual != null) {
