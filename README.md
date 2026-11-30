@@ -15,7 +15,6 @@ Sistema desarrollado en Java como proyecto universitario para el curso de Algori
 - Ayay Palomino, Diego Alvaro
 - Segura Pizarro, Isabella
 - Alarcon Maza, Misael
-- Juan Diego, Melon Ango
 
 
 ## Requisitos para correr el proyecto
