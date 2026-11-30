@@ -16,7 +16,7 @@ import util.SesionActual;
 // Una instancia de este controller representa UNA compra en curso: guarda el proveedor
 // elegido y el carrito (una Pila). El formulario debe crear una sola instancia y reutilizarla.
 public class CompraController {
-    public static final int LIMITE_CARRITO = 5;
+    public static final int LIMITE_CARRITO = 20;
 
     // Límites de las columnas DECIMAL de la base de datos
     private static final BigDecimal MAX_PRECIO = new BigDecimal("99999999.99");   // DECIMAL(10,2)
