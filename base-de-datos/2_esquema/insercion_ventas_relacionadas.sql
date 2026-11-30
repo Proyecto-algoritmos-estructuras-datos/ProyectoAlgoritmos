@@ -567,15 +567,16 @@ WINDOW w AS (PARTITION BY d.id_producto ORDER BY d.id_venta ROWS UNBOUNDED PRECE
 ORDER BY d.id_venta, d.id_detalle_venta;
 
 -- 4. PRODUCTO: el stock baja lo vendido (queda igual al ultimo stock_nuevo del kardex)
-UPDATE producto
-SET stock = stock - (SELECT SUM(d.cantidad)
-                     FROM detalle_venta d
-                     WHERE d.id_venta BETWEEN 251 AND 388
-                       AND d.id_producto = producto.id_producto)
-WHERE id_producto IN (SELECT id_producto FROM detalle_venta WHERE id_venta BETWEEN 251 AND 388);
-
+UPDATE producto p
+INNER JOIN (
+    SELECT id_producto, SUM(cantidad) AS vendido
+    FROM detalle_venta
+    WHERE id_venta BETWEEN 251 AND 388
+    GROUP BY id_producto
+) t ON t.id_producto = p.id_producto
+SET p.stock = p.stock - t.vendido
+WHERE p.id_producto > 0;
 COMMIT;
-
 -- ==========================================================================
 -- VERIFICACION (opcional)
 -- 1) Pares vendidos juntos, de mas a menos (misma regla del grafo: COMPLETADA,

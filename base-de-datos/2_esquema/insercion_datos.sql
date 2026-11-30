@@ -1886,10 +1886,7 @@ INSERT INTO movimiento_inventario (id_producto, id_empleado, tipo_movimiento, ca
   (95, 5, 'SALIDA', 3, 56, 53, 'Salida por venta en tienda', NULL, NULL, '2024-04-20 16:13:00'),
   (100, 5, 'SALIDA', 1, 32, 31, 'Salida por venta en tienda', NULL, NULL, '2024-04-20 19:37:00'),
   (73, 2, 'SALIDA', 1, 18, 17, 'Salida por venta en tienda', NULL, NULL, '2024-04-21 08:58:00'),
-  (97, 8, 'ENTRADA', 20, 0, 20, 'Stock inicial de inventario', NULL, NULL, '2024-04-21 09:24:00');
-
-INSERT INTO movimiento_inventario (id_producto, id_empleado, tipo_movimiento, cantidad, stock_anterior, stock_nuevo, motivo, id_compra, id_venta, fecha_movimiento)
-VALUES
+  (97, 8, 'ENTRADA', 20, 0, 20, 'Stock inicial de inventario', NULL, NULL, '2024-04-21 09:24:00'),
   (94, 11, 'SALIDA', 2, 14, 12, 'Salida por venta en mostrador', NULL, NULL, '2024-04-21 10:00:00'),
   (51, 4, 'SALIDA', 5, 44, 39, 'Salida por venta en mostrador', NULL, NULL, '2024-04-21 14:11:00'),
   (45, 6, 'SALIDA', 1, 16, 15, 'Salida por venta en mostrador', NULL, NULL, '2024-04-21 14:31:00'),
@@ -2289,10 +2286,7 @@ VALUES
   (83, 9, 'ENTRADA', 5, 10, 15, 'Ingreso por compra al proveedor', NULL, NULL, '2024-06-09 10:38:00'),
   (54, 3, 'SALIDA', 1, 44, 43, 'Salida por venta en tienda', NULL, NULL, '2024-06-09 12:24:00'),
   (51, 3, 'AJUSTE', 1, 27, 26, 'Ajuste por producto dañado', NULL, NULL, '2024-06-09 13:11:00'),
-  (62, 6, 'SALIDA', 2, 21, 19, 'Despacho por venta', NULL, NULL, '2024-06-09 14:36:00');
-
-INSERT INTO movimiento_inventario (id_producto, id_empleado, tipo_movimiento, cantidad, stock_anterior, stock_nuevo, motivo, id_compra, id_venta, fecha_movimiento)
-VALUES
+  (62, 6, 'SALIDA', 2, 21, 19, 'Despacho por venta', NULL, NULL, '2024-06-09 14:36:00'),
   (6, 2, 'SALIDA', 3, 20, 17, 'Salida por venta en tienda', NULL, NULL, '2024-06-09 14:48:00'),
   (33, 8, 'ENTRADA', 6, 13, 19, 'Reposición de inventario', NULL, NULL, '2024-06-09 15:52:00'),
   (95, 5, 'SALIDA', 3, 40, 37, 'Salida por venta en tienda', NULL, NULL, '2024-06-09 16:20:00'),
@@ -2692,7 +2686,7 @@ VALUES
   (1, 8, 'AJUSTE', 3, 57, 54, 'Ajuste por conteo físico', NULL, NULL, '2024-08-04 11:22:00'),
   (98, 12, 'SALIDA', 2, 45, 43, 'Salida por venta en tienda', NULL, NULL, '2024-08-04 13:04:00'),
   (82, 11, 'AJUSTE', 2, 16, 14, 'Ajuste por conteo físico', NULL, NULL, '2024-08-04 13:51:00'),
-  (21, 10, 'SALIDA', 1, 15, 14, 'Despacho por venta', NULL, NULL, '2024-08-04 14:16:00');
+  (21, 10, 'SALIDA', 1, 15, 14, 'Despacho por venta', NULL, NULL, '2024-08-04 14:16:00'),
   (75, 10, 'SALIDA', 1, 27, 26, 'Despacho por venta', NULL, NULL, '2024-08-04 14:25:00'),
   (50, 6, 'ENTRADA', 13, 12, 25, 'Reposición de inventario', NULL, NULL, '2024-08-04 15:44:00'),
   (62, 1, 'SALIDA', 3, 51, 48, 'Salida por venta en tienda', NULL, NULL, '2024-08-04 15:45:00'),
@@ -3092,10 +3086,7 @@ VALUES
   (42, 10, 'SALIDA', 3, 24, 21, 'Salida por venta en mostrador', NULL, NULL, '2024-09-22 08:02:00'),
   (22, 11, 'SALIDA', 2, 22, 20, 'Salida por venta en mostrador', NULL, NULL, '2024-09-22 08:48:00'),
   (63, 7, 'SALIDA', 5, 27, 22, 'Salida por venta en tienda', NULL, NULL, '2024-09-22 09:05:00'),
-  (68, 3, 'AJUSTE', 2, 9, 7, 'Ajuste por merma detectada', NULL, NULL, '2024-09-22 09:18:00');
-
-INSERT INTO movimiento_inventario (id_producto, id_empleado, tipo_movimiento, cantidad, stock_anterior, stock_nuevo, motivo, id_compra, id_venta, fecha_movimiento)
-VALUES
+  (68, 3, 'AJUSTE', 2, 9, 7, 'Ajuste por merma detectada', NULL, NULL, '2024-09-22 09:18:00'),
   (82, 6, 'AJUSTE', 2, 22, 20, 'Ajuste por conteo físico', NULL, NULL, '2024-09-22 10:52:00'),
   (88, 6, 'SALIDA', 2, 77, 75, 'Despacho por venta', NULL, NULL, '2024-09-22 11:25:00'),
   (83, 11, 'SALIDA', 2, 14, 12, 'Despacho por venta', NULL, NULL, '2024-09-22 12:58:00'),
@@ -3495,7 +3486,7 @@ VALUES
   (56, 3, 'SALIDA', 2, 22, 20, 'Salida por venta en mostrador', NULL, NULL, '2024-11-13 18:12:00'),
   (97, 1, 'SALIDA', 2, 32, 30, 'Salida por venta en mostrador', NULL, NULL, '2024-11-14 08:13:00'),
   (8, 12, 'AJUSTE', 3, 43, 40, 'Ajuste por producto dañado', NULL, NULL, '2024-11-14 09:05:00'),
-  (6, 6, 'AJUSTE', 3, 10, 7, 'Ajuste por conteo físico', NULL, NULL, '2024-11-14 09:43:00');
+  (6, 6, 'AJUSTE', 3, 10, 7, 'Ajuste por conteo físico', NULL, NULL, '2024-11-14 09:43:00'),
   (63, 11, 'ENTRADA', 31, 9, 40, 'Ingreso por compra al proveedor', NULL, NULL, '2024-11-14 09:55:00'),
   (21, 7, 'SALIDA', 1, 13, 12, 'Despacho por venta', NULL, NULL, '2024-11-14 14:13:00'),
   (22, 11, 'ENTRADA', 8, 50, 58, 'Reposición de inventario', NULL, NULL, '2024-11-14 15:50:00'),
@@ -3895,7 +3886,7 @@ VALUES
   (36, 11, 'AJUSTE', 2, 24, 22, 'Ajuste por merma detectada', NULL, NULL, '2025-01-01 14:48:00'),
   (44, 9, 'SALIDA', 3, 71, 68, 'Salida por venta en tienda', NULL, NULL, '2025-01-01 17:38:00'),
   (33, 2, 'SALIDA', 1, 9, 8, 'Salida por venta en mostrador', NULL, NULL, '2025-01-01 18:18:00'),
-  (13, 12, 'AJUSTE', 1, 16, 15, 'Ajuste por conteo físico', NULL, NULL, '2025-01-01 18:20:00');
+  (13, 12, 'AJUSTE', 1, 16, 15, 'Ajuste por conteo físico', NULL, NULL, '2025-01-01 18:20:00'),
   (82, 7, 'AJUSTE', 3, 26, 23, 'Ajuste por producto dañado', NULL, NULL, '2025-01-01 18:31:00'),
   (27, 8, 'SALIDA', 4, 44, 40, 'Salida por venta en mostrador', NULL, NULL, '2025-01-02 08:47:00'),
   (14, 10, 'SALIDA', 2, 29, 27, 'Salida por venta en mostrador', NULL, NULL, '2025-01-02 12:12:00'),
@@ -4295,7 +4286,7 @@ VALUES
   (30, 3, 'AJUSTE', 3, 60, 57, 'Ajuste por merma detectada', NULL, NULL, '2025-03-01 13:53:00'),
   (49, 5, 'SALIDA', 1, 28, 27, 'Despacho por venta', NULL, NULL, '2025-03-01 14:47:00'),
   (95, 10, 'SALIDA', 2, 64, 62, 'Salida por venta en tienda', NULL, NULL, '2025-03-01 15:22:00'),
-  (10, 5, 'SALIDA', 1, 70, 69, 'Salida por venta en mostrador', NULL, NULL, '2025-03-02 09:09:00');
+  (10, 5, 'SALIDA', 1, 70, 69, 'Salida por venta en mostrador', NULL, NULL, '2025-03-02 09:09:00'),
   (35, 4, 'SALIDA', 2, 23, 21, 'Salida por venta en mostrador', NULL, NULL, '2025-03-02 12:19:00'),
   (87, 3, 'ENTRADA', 16, 47, 63, 'Reposición de stock por pedido', NULL, NULL, '2025-03-02 14:22:00'),
   (81, 9, 'SALIDA', 2, 31, 29, 'Salida por venta en tienda', NULL, NULL, '2025-03-02 14:30:00'),
@@ -4568,8 +4559,6 @@ VALUES
   (41, 5, 'SALIDA', 5, 25, 20, 'Salida por venta en tienda', NULL, NULL, '2025-04-08 12:30:00'),
   (22, 8, 'SALIDA', 1, 44, 43, 'Salida por venta en tienda', NULL, NULL, '2025-04-08 13:58:00'),
   (59, 12, 'ENTRADA', 16, 28, 44, 'Reposición de inventario', NULL, NULL, '2025-04-08 15:27:00'),
-
-
   (34, 10, 'SALIDA', 1, 45, 44, 'Salida por venta V0001', NULL, 1, '2025-04-08 18:08:00'),
   (70, 10, 'SALIDA', 3, 33, 30, 'Salida por venta V0001', NULL, 1, '2025-04-08 18:08:00'),
   (34, 10, 'ENTRADA', 1, 44, 45, 'Reversa por anulación de venta V0001', NULL, 1, '2025-04-08 19:08:00'),
@@ -5440,3 +5429,4 @@ VALUES
   (49, 5, 'SALIDA', 4, 71, 67, 'Salida por venta V0250', NULL, 250, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 1 DAY), '15:36:00')),
   (19, 5, 'SALIDA', 1, 92, 91, 'Salida por venta V0250', NULL, 250, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 1 DAY), '15:36:00')),
   (16, 5, 'SALIDA', 2, 277, 275, 'Salida por venta V0250', NULL, 250, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 1 DAY), '15:36:00'));
+  
