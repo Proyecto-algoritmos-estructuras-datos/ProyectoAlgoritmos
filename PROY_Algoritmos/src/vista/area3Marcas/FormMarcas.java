@@ -11,40 +11,36 @@ import vista.area9Administracion.FormAdministracion;
 import controlador.MarcaController;
 import modelo.Marca;
 import util.Mensajes;
-import util.NodoEnlazadaSimple;
+import util.NodoEnlazadoSimple;
 import util.Validaciones;
 import vista.area6Compras.FormCompras;
 import vista.area7ListaDeEspera.FormEnEspera;
 import vista.area8Garantia.FormGarantia;
-
 
 /**
  *
  * @author Diego
  */
 public class FormMarcas extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMarcas.class.getName());
 
-    
     private final MarcaController marControl = new MarcaController();
-    private NodoEnlazadaSimple nodoActual;   // nodo que se ve en el panel de la derecha
-    private Marca marcaActualizar; 
-    
+    private NodoEnlazadoSimple nodoActual;   // nodo que se ve en el panel de la derecha
+    private Marca marcaActualizar;
+
     public FormMarcas() {
         initComponents();
-        
+
         ControlAcceso.configurarVentana(this, btnAjusteStock, btnAdministracion);
 
-        
-        
         try {
             marControl.cargarLista();               // BD -> lista enlazada
             mostrarNodo(marControl.getCabeza());    // se muestra el primer nodo
         } catch (Exception e) {
             Mensajes.error(e.getMessage());
         }
-        
+
     }
 
     /**
@@ -88,7 +84,6 @@ public class FormMarcas extends javax.swing.JFrame {
         jLabel21 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -99,6 +94,8 @@ public class FormMarcas extends javax.swing.JFrame {
         txtDescripcion = new javax.swing.JTextField();
         btnAGREGAR = new javax.swing.JButton();
         btnACTUALIZAR = new javax.swing.JButton();
+        jPanel11 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
@@ -108,15 +105,22 @@ public class FormMarcas extends javax.swing.JFrame {
         txtIDNodo = new javax.swing.JLabel();
         txtNombreNodo = new javax.swing.JLabel();
         txtDescripcionNodo = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        txtPaisNodo = new javax.swing.JLabel();
         btnInicio = new javax.swing.JToggleButton();
         btnSiguiente = new javax.swing.JToggleButton();
         jLabel14 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         btnBUSQUEDA = new javax.swing.JButton();
-        jLabel16 = new javax.swing.JLabel();
         txtBusqueda = new javax.swing.JTextField();
         jLabel17 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jPanel10 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
+        txtIDEliminar = new javax.swing.JTextField();
+        jLabel23 = new javax.swing.JLabel();
+        btnEliminar = new javax.swing.JButton();
 
         jPanel4.setBackground(new java.awt.Color(232, 232, 232));
 
@@ -469,20 +473,16 @@ public class FormMarcas extends javax.swing.JFrame {
                 .addComponent(btnEnEspera, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnGarantia, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addComponent(btnAdministracion, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addComponent(btnSalir)
-                .addGap(89, 89, 89))
+                .addGap(47, 47, 47))
         );
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel5.setBackground(new java.awt.Color(232, 232, 232));
-
-        jLabel5.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel5.setText("Administrar Marca");
 
         jLabel7.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
@@ -500,16 +500,22 @@ public class FormMarcas extends javax.swing.JFrame {
         jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("Pais de origen");
 
+        txtID.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
+
+        txtPaisOrigen.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
         txtPaisOrigen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtPaisOrigenActionPerformed(evt);
             }
         });
 
-        btnAGREGAR.setBackground(new java.awt.Color(0, 63, 156));
-        btnAGREGAR.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
-        btnAGREGAR.setForeground(new java.awt.Color(255, 255, 255));
-        btnAGREGAR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vista/imagenes/logoGUARDAR.png"))); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
+
+        txtDescripcion.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
+
+        btnAGREGAR.setBackground(new java.awt.Color(204, 255, 153));
+        btnAGREGAR.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        btnAGREGAR.setForeground(new java.awt.Color(0, 0, 0));
         btnAGREGAR.setText("  Agregar   ");
         btnAGREGAR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -517,10 +523,9 @@ public class FormMarcas extends javax.swing.JFrame {
             }
         });
 
-        btnACTUALIZAR.setBackground(new java.awt.Color(25, 23, 22));
-        btnACTUALIZAR.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
-        btnACTUALIZAR.setForeground(new java.awt.Color(255, 255, 255));
-        btnACTUALIZAR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vista/imagenes/LogoACTUALIZAR2.png"))); // NOI18N
+        btnACTUALIZAR.setBackground(new java.awt.Color(248, 248, 123));
+        btnACTUALIZAR.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        btnACTUALIZAR.setForeground(new java.awt.Color(0, 0, 0));
         btnACTUALIZAR.setText("Actualizar");
         btnACTUALIZAR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -528,70 +533,85 @@ public class FormMarcas extends javax.swing.JFrame {
             }
         });
 
+        jPanel11.setBackground(new java.awt.Color(204, 204, 204));
+
+        jLabel5.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Agregar o actualizar Marca");
+
+        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
+        jPanel11.setLayout(jPanel11Layout);
+        jPanel11Layout.setHorizontalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGap(93, 93, 93)
+                .addComponent(jLabel5)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel11Layout.setVerticalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5)
+                .addContainerGap(11, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtPaisOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel7)
-                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel11))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel10)
                             .addComponent(jLabel12)
+                            .addComponent(txtPaisOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel10))
+                            .addComponent(jLabel11)
+                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnACTUALIZAR, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnAGREGAR, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(26, 26, 26))))
+                            .addComponent(btnAGREGAR, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnACTUALIZAR, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(12, 12, 12))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(jLabel5)
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(41, 41, 41)
                 .addComponent(jLabel11)
                 .addGap(4, 4, 4)
                 .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(11, 11, 11)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(btnACTUALIZAR, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jLabel10)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel12)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtPaisOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnACTUALIZAR, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addComponent(jLabel12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtPaisOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAGREGAR, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(47, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
-        jPanel7.setBackground(new java.awt.Color(232, 232, 232));
+        jPanel7.setBackground(new java.awt.Color(201, 201, 201));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
 
-        jPanel9.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel9.setBackground(new java.awt.Color(242, 242, 242));
 
         jLabel13.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(44, 44, 44));
@@ -613,45 +633,54 @@ public class FormMarcas extends javax.swing.JFrame {
         txtIDNodo.setForeground(new java.awt.Color(51, 51, 51));
         txtIDNodo.setText("1");
 
-        txtNombreNodo.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        txtNombreNodo.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
         txtNombreNodo.setForeground(new java.awt.Color(51, 51, 51));
-        txtNombreNodo.setText("Lenovo");
+        txtNombreNodo.setText("-");
 
         txtDescripcionNodo.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
         txtDescripcionNodo.setForeground(new java.awt.Color(51, 51, 51));
-        txtDescripcionNodo.setText("Empresa conocida por buena calidad");
+        txtDescripcionNodo.setText("-");
+
+        jLabel29.setFont(new java.awt.Font("Inter SemiBold", 0, 13)); // NOI18N
+        jLabel29.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel29.setText("País:");
+
+        txtPaisNodo.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        txtPaisNodo.setForeground(new java.awt.Color(51, 51, 51));
+        txtPaisNodo.setText("-");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
         jPanel9Layout.setHorizontalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel9Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel13)
+                .addGap(135, 135, 135))
             .addGroup(jPanel9Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel19)
+                    .addComponent(jLabel18)
+                    .addComponent(jLabel20)
+                    .addComponent(jLabel29))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtDescripcionNodo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel9Layout.createSequentialGroup()
-                        .addGap(99, 99, 99)
-                        .addComponent(jLabel13))
-                    .addGroup(jPanel9Layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel18)
-                            .addComponent(jLabel20))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtDescripcionNodo, javax.swing.GroupLayout.DEFAULT_SIZE, 397, Short.MAX_VALUE)
-                            .addGroup(jPanel9Layout.createSequentialGroup()
-                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtIDNodo)
-                                    .addComponent(txtNombreNodo))
-                                .addGap(0, 0, Short.MAX_VALUE)))))
+                            .addComponent(txtPaisNodo, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIDNodo)
+                            .addComponent(txtNombreNodo))
+                        .addGap(0, 70, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel9Layout.setVerticalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel9Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addGap(15, 15, 15)
                 .addComponent(jLabel13)
-                .addGap(38, 38, 38)
+                .addGap(40, 40, 40)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel18)
                     .addComponent(txtIDNodo))
@@ -663,10 +692,16 @@ public class FormMarcas extends javax.swing.JFrame {
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel20)
                     .addComponent(txtDescripcionNodo))
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtPaisNodo)
+                    .addComponent(jLabel29))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
+        btnInicio.setBackground(new java.awt.Color(204, 255, 255));
         btnInicio.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
+        btnInicio.setForeground(new java.awt.Color(0, 0, 0));
         btnInicio.setText("Inicio");
         btnInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -674,7 +709,9 @@ public class FormMarcas extends javax.swing.JFrame {
             }
         });
 
+        btnSiguiente.setBackground(new java.awt.Color(102, 255, 102));
         btnSiguiente.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(0, 0, 0));
         btnSiguiente.setText("Siguiente");
         btnSiguiente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -688,25 +725,24 @@ public class FormMarcas extends javax.swing.JFrame {
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(251, 251, 251)
+                        .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addGap(20, 20, 20)
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(26, 26, 26)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(116, Short.MAX_VALUE))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
 
         jLabel14.setFont(new java.awt.Font("Inter SemiBold", 0, 24)); // NOI18N
@@ -715,26 +751,28 @@ public class FormMarcas extends javax.swing.JFrame {
         jLabel15.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
         jLabel15.setText("Administra las marcas del inventario");
 
-        jPanel8.setBackground(new java.awt.Color(232, 232, 232));
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
 
-        btnBUSQUEDA.setBackground(new java.awt.Color(25, 23, 22));
-        btnBUSQUEDA.setFont(new java.awt.Font("Inter SemiBold", 0, 12)); // NOI18N
-        btnBUSQUEDA.setForeground(new java.awt.Color(255, 255, 255));
-        btnBUSQUEDA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vista/imagenes/logoRECORRER.png"))); // NOI18N
-        btnBUSQUEDA.setText("  Busqueda");
+        btnBUSQUEDA.setBackground(new java.awt.Color(153, 204, 255));
+        btnBUSQUEDA.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        btnBUSQUEDA.setForeground(new java.awt.Color(0, 0, 0));
+        btnBUSQUEDA.setText("  Buscar");
         btnBUSQUEDA.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBUSQUEDAActionPerformed(evt);
             }
         });
 
-        jLabel16.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel16.setText("Buscar Marca");
+        txtBusqueda.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
 
         jLabel17.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(0, 0, 0));
         jLabel17.setText("Nombre de la Marca");
+
+        jLabel32.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
+        jLabel32.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel32.setText("Buscar Marca");
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -742,34 +780,87 @@ public class FormMarcas extends javax.swing.JFrame {
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
+                .addComponent(jLabel32)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addGap(38, 38, 38)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel17)
                     .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addComponent(jLabel16)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel17)
-                            .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 71, Short.MAX_VALUE)
-                        .addComponent(btnBUSQUEDA, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))))
+                        .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                        .addComponent(btnBUSQUEDA, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(jLabel16)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnBUSQUEDA, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))
-                    .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(jLabel17)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(30, Short.MAX_VALUE))))
+                .addGap(16, 16, 16)
+                .addComponent(jLabel32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                .addComponent(jLabel17)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBUSQUEDA, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(45, 45, 45))
+        );
+
+        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+
+        jLabel22.setFont(new java.awt.Font("Inter SemiBold", 0, 18)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel22.setText("Eliminar Marca");
+
+        txtIDEliminar.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
+
+        jLabel23.setFont(new java.awt.Font("Inter SemiBold", 0, 14)); // NOI18N
+        jLabel23.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel23.setText("ID de la Marca");
+
+        btnEliminar.setBackground(new java.awt.Color(230, 121, 121));
+        btnEliminar.setFont(new java.awt.Font("Inter SemiBold", 0, 15)); // NOI18N
+        btnEliminar.setForeground(new java.awt.Color(0, 0, 0));
+        btnEliminar.setText(" Eliminar ");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel22)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addGap(58, 58, 58)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addComponent(jLabel23)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addComponent(txtIDEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 124, Short.MAX_VALUE)
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(40, 40, 40))))
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel22)
+                .addGap(24, 24, 24)
+                .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtIDEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -779,15 +870,17 @@ public class FormMarcas extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel14)
-                    .addComponent(jLabel15)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(35, Short.MAX_VALUE))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jLabel14)
+                    .addComponent(jLabel15))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -796,13 +889,14 @@ public class FormMarcas extends javax.swing.JFrame {
                 .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel15)
-                .addGap(18, 18, 18)
+                .addGap(25, 25, 25)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -817,8 +911,11 @@ public class FormMarcas extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -831,7 +928,7 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnProductosActionPerformed
 
     private void btnMarcasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMarcasActionPerformed
-        
+
     }//GEN-LAST:event_btnMarcasActionPerformed
 
     private void btnCategoriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCategoriasActionPerformed
@@ -889,7 +986,7 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPaisOrigenActionPerformed
 
     private void btnAGREGARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAGREGARActionPerformed
-         try {
+        try {
             Marca marca = new Marca();
             marca.setNombreMarca(txtNombre.getText().trim());
             marca.setDescripcion(txtDescripcion.getText().trim());
@@ -911,14 +1008,14 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAGREGARActionPerformed
 
     private void btnACTUALIZARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnACTUALIZARActionPerformed
-           try {
+        try {
             int id = Validaciones.parsearId(txtID.getText());
 
             boolean segundoClic = marcaActualizar != null && marcaActualizar.getIdMarca() == id;
 
             if (!segundoClic) {
                 // 1er clic: buscar por ID y completar los campos
-                NodoEnlazadaSimple nodo = marControl.buscarNodoPorId(id);
+                NodoEnlazadoSimple nodo = marControl.buscarNodoPorId(id);
                 if (nodo == null) {
                     marcaActualizar = null;
                     Mensajes.error("No existe una marca con el ID " + id + ".");
@@ -952,8 +1049,8 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnACTUALIZARActionPerformed
 
     private void btnBUSQUEDAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBUSQUEDAActionPerformed
-          try {
-            NodoEnlazadaSimple nodo = marControl.buscarNodoPorNombre(txtBusqueda.getText());
+        try {
+            NodoEnlazadoSimple nodo = marControl.buscarNodoPorNombre(txtBusqueda.getText());
 
             if (nodo == null) {
                 Mensajes.error("No se encontró ninguna marca con ese nombre.");
@@ -966,7 +1063,7 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBUSQUEDAActionPerformed
 
     private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
-                btnInicio.setSelected(false);   // el JToggleButton no se queda "hundido"
+        btnInicio.setSelected(false);   // el JToggleButton no se queda "hundido"
         if (marControl.getCabeza() == null) {
             Mensajes.error("No hay marcas registradas.");
             return;
@@ -975,7 +1072,7 @@ public class FormMarcas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnInicioActionPerformed
 
     private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
-         btnSiguiente.setSelected(false);
+        btnSiguiente.setSelected(false);
         if (nodoActual == null) {
             Mensajes.error("No hay marcas registradas.");
             return;
@@ -1002,21 +1099,62 @@ public class FormMarcas extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnGarantiaActionPerformed
 
-    // Método para poder mostrar NODO
-    private void mostrarNodo(NodoEnlazadaSimple nodo) {
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        
+        try {
+            int id = Validaciones.parsearId(txtIDEliminar.getText());
+            NodoEnlazadoSimple nodo = marControl.buscarNodoPorId(id);
+            if (nodo == null) {
+                Mensajes.error("No existe una marca activa con el ID " + id + ".");
+                return;
+            }
+            boolean confirmacion = Mensajes.confirmacion(
+                    "¿Desea eliminar la marca " + nodo.getDato().getNombreMarca()
+                    + " (ID " + id + ")?\n"
+                    + "Dejará de mostrarse, pero sus productos y registros se conservan.",
+                    "Eliminar marca");
+            if (!confirmacion) {
+                return;
+            }
+            marControl.eliminarNodo(id); // BD: estado = 0 + se desenlaza el nodo
+            Mensajes.exito("La marca ha sido eliminada exitosamente!");
+            txtIDEliminar.setText("");
+            
+        // Si se estaba actualizando justo esa marca, se limpia el formulario
+            if (marcaActualizar != null && marcaActualizar.getIdMarca() == id) {
+                limpiarCampos();
+            }
+        // Si el panel de la derecha mostraba esa marca, se vuelve al inicio de la lista
+            if (nodoActual != null && nodoActual.getDato().getIdMarca() == id) {
+                mostrarNodo(marControl.getCabeza());
+            }
+        } catch (Exception e) {
+            Mensajes.error(e.getMessage());
+        }
+        
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void mostrarNodo(NodoEnlazadoSimple nodo) {
         nodoActual = nodo;
+
         if (nodo == null) {
             txtIDNodo.setText("-");
             txtNombreNodo.setText("-");
             txtDescripcionNodo.setText("-");
+            txtPaisNodo.setText("-");
             return;
         }
+
         Marca marca = nodo.getDato();
         txtIDNodo.setText(String.valueOf(marca.getIdMarca()));
         txtNombreNodo.setText(marca.getNombreMarca());
         txtDescripcionNodo.setText(marca.getDescripcion());
+
+        // pais_origen puede ser NULL en la BD
+        String pais = marca.getPaisOrigen();
+        txtPaisNodo.setText(pais == null || pais.isBlank() ? "-" : pais);
     }
-    
+
     // Método para poder limpiar los campos
     private void limpiarCampos() {
         txtID.setText("");
@@ -1036,6 +1174,7 @@ public class FormMarcas extends javax.swing.JFrame {
     private javax.swing.JButton btnBUSQUEDA;
     private javax.swing.JButton btnCategorias;
     private javax.swing.JButton btnCompras;
+    private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnEnEspera;
     private javax.swing.JButton btnGarantia;
     private javax.swing.JButton btnHistorial;
@@ -1052,14 +1191,17 @@ public class FormMarcas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel32;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -1067,6 +1209,8 @@ public class FormMarcas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -1084,9 +1228,11 @@ public class FormMarcas extends javax.swing.JFrame {
     private javax.swing.JLabel txtDescripcionNodo;
     private javax.swing.JTextField txtID;
     private javax.swing.JTextField txtID1;
+    private javax.swing.JTextField txtIDEliminar;
     private javax.swing.JLabel txtIDNodo;
     private javax.swing.JTextField txtNombre;
     private javax.swing.JLabel txtNombreNodo;
+    private javax.swing.JLabel txtPaisNodo;
     private javax.swing.JTextField txtPaisOrigen;
     // End of variables declaration//GEN-END:variables
 }
