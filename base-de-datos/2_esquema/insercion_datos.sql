@@ -4,10 +4,10 @@
 -- stock_nuevo del kardex. El kardex está encadenado: cada stock_anterior
 -- es el stock_nuevo del movimiento previo del mismo producto.
 -- Requiere la base alpha_technology ya creada (script de estructura).
--- v5: las ventas V0246 a V0250 (y su kardex) se fechan respecto al 14/11/2026 (@hoy):
---   V0250 = 13/11 (1 día antes), V0249 = 11/11 (3), V0248 = 09/11 (5), V0247 = 07/11 (7), V0246 = 06/11 (8).
---   Medido el 14/11/2026: V0250, V0249, V0248 y V0247 (7 días, límite: aún NO es "más de 7") -> rama de 7 días o menos;
---   V0246 (8 días) y todas las anteriores -> rama de más de 7 días. Ningún registro es posterior al 14/11/2026.
+-- v6: las ventas V0246 a V0250 (y su kardex) se fechan respecto a HOY (@hoy = CURDATE()), para el módulo de Garantía:
+--   V0250 = hoy-1 (1 día), V0249 = hoy-3 (3), V0248 = hoy-5 (5), V0247 = hoy-7 (7), V0246 = hoy-8 (8).
+--   V0250, V0249, V0248 y V0247 (7 días, límite: aún NO es "más de 7") -> rama de 7 días o menos;
+--   V0246 (8 días) y todas las anteriores -> rama de más de 7 días. Ningún registro es posterior a hoy.
 -- ==========================================================================
 USE alpha_technology;
 SET NAMES utf8mb4;
@@ -732,7 +732,7 @@ INSERT INTO detalle_compra (id_compra, id_producto, cantidad, precio_unitario) V
   (120, 86, 15, 110);
 
 -- 9. VENTA (250)
-SET @hoy = DATE('2026-11-14');  -- día de referencia: ninguna venta es posterior a esta fecha
+SET @hoy = CURDATE();  -- día de referencia: V0246-V0250 se fechan respecto a HOY (al ejecutar el script)
 INSERT INTO venta (id_venta, numero, id_cliente, id_empleado, fecha_venta, total, estado, fecha_modificacion) VALUES
   (1, 'V0001', 14, 10, '2025-04-08 18:08:00', 1276, 'ANULADA', '2025-04-08 19:08:00'),
   (2, 'V0002', 14, 3, '2025-04-11 09:56:00', 2285, 'COMPLETADA', '2025-04-11 09:56:00'),
@@ -979,11 +979,11 @@ INSERT INTO venta (id_venta, numero, id_cliente, id_empleado, fecha_venta, total
   (243, 'V0243', 12, 2, '2026-10-06 13:40:00', 3464, 'COMPLETADA', '2026-10-06 13:40:00'),
   (244, 'V0244', 2, 12, '2026-10-08 11:33:00', 5334, 'COMPLETADA', '2026-10-08 11:33:00'),
   (245, 'V0245', 11, 5, '2026-10-08 12:56:00', 31029, 'COMPLETADA', '2026-10-08 12:56:00'),
-  (246, 'V0246', 7, 6, '2026-11-08 09:24:00', 1686, 'COMPLETADA', '2026-11-08 09:24:00'),
-  (247, 'V0247', 12, 10, '2026-11-09 14:28:00', 3135, 'COMPLETADA', '2026-11-09 14:28:00'),
-  (248, 'V0248', 13, 10, '2026-11-11 17:01:00', 2939, 'COMPLETADA', '2026-11-11 17:01:00'),
-  (249, 'V0249', 12, 10, '2026-11-13 12:22:00', 5043, 'COMPLETADA', '2026-11-13 12:22:00'),
-  (250, 'V0250', 13, 5, '2026-11-15 15:36:00', 1253, 'COMPLETADA', '2026-11-15 15:36:00');
+  (246, 'V0246', 7, 6, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 8 DAY), '09:24:00'), 1686, 'COMPLETADA', TIMESTAMP(DATE_SUB(@hoy, INTERVAL 8 DAY), '09:24:00')),
+  (247, 'V0247', 12, 10, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 7 DAY), '14:28:00'), 3135, 'COMPLETADA', TIMESTAMP(DATE_SUB(@hoy, INTERVAL 7 DAY), '14:28:00')),
+  (248, 'V0248', 13, 10, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 5 DAY), '17:01:00'), 2939, 'COMPLETADA', TIMESTAMP(DATE_SUB(@hoy, INTERVAL 5 DAY), '17:01:00')),
+  (249, 'V0249', 12, 10, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 3 DAY), '12:22:00'), 5043, 'COMPLETADA', TIMESTAMP(DATE_SUB(@hoy, INTERVAL 3 DAY), '12:22:00')),
+  (250, 'V0250', 13, 5, TIMESTAMP(DATE_SUB(@hoy, INTERVAL 1 DAY), '15:36:00'), 1253, 'COMPLETADA', TIMESTAMP(DATE_SUB(@hoy, INTERVAL 1 DAY), '15:36:00'));
 
 -- 10. DETALLE_VENTA
 INSERT INTO detalle_venta (id_venta, id_producto, cantidad, precio_unitario) VALUES
