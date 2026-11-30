@@ -4,9 +4,9 @@ import java.util.List;
 import modelo.MovimientoInventario;
 
 public class ListaEnlazadaDoble {
-    private NodoEnlazadaDoble inicio;
-    private NodoEnlazadaDoble fin;
-    private NodoEnlazadaDoble actual;
+    private NodoEnlazadoDoble inicio;
+    private NodoEnlazadoDoble fin;
+    private NodoEnlazadoDoble actual;
     private int ElementosPorPagina; // Cantidad de elementos por página (ej. 15)
 
     public ListaEnlazadaDoble(List<MovimientoInventario> listaTotal, int elementosPorPagina) {
@@ -22,12 +22,12 @@ public class ListaEnlazadaDoble {
             return;
         }
 
-        NodoEnlazadaDoble ultimoNodo = null;
+        NodoEnlazadoDoble ultimoNodo = null;
         for (int i = 0; i < listaTotal.size(); i += ElementosPorPagina) {
             int finIndice = Math.min(i + ElementosPorPagina, listaTotal.size());
             List<MovimientoInventario> sub = listaTotal.subList(i, finIndice);
 
-            NodoEnlazadaDoble nuevoNodo = new NodoEnlazadaDoble(sub);
+            NodoEnlazadoDoble nuevoNodo = new NodoEnlazadoDoble(sub);
             if (inicio == null) {
                 inicio = nuevoNodo;
                 actual = inicio;
@@ -40,7 +40,7 @@ public class ListaEnlazadaDoble {
         fin = ultimoNodo;
     }
 
-    public NodoEnlazadaDoble getActual() { return actual; }
+    public NodoEnlazadoDoble getActual() { return actual; }
     
     public List<MovimientoInventario> irPrimero() {
         if (inicio != null) actual = inicio;

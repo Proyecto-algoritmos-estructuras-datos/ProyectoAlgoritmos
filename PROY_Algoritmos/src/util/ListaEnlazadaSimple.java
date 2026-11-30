@@ -1,15 +1,12 @@
-
 package util;
 
 import java.util.*;
 import modelo.Marca;
 
-
-
 public class ListaEnlazadaSimple {
 
-     private NodoEnlazadaSimple cabeza;
-    private NodoEnlazadaSimple cola;
+    private NodoEnlazadoSimple cabeza;
+    private NodoEnlazadoSimple cola;
     private int tamanio;
 
     public boolean estaVacia() {
@@ -20,13 +17,13 @@ public class ListaEnlazadaSimple {
         return tamanio;
     }
 
-    public NodoEnlazadaSimple getCabeza() {
+    public NodoEnlazadoSimple getCabeza() {
         return cabeza;
     }
 
     // INSERCIÓN: siempre al final
     public void agregarAlFinal(Marca marca) {
-        NodoEnlazadaSimple nuevo = new NodoEnlazadaSimple(marca);
+        NodoEnlazadoSimple nuevo = new NodoEnlazadoSimple(marca);
         if (cabeza == null) {
             cabeza = nuevo;
         } else {
@@ -37,8 +34,8 @@ public class ListaEnlazadaSimple {
     }
 
     // BÚSQUEDA por ID: devuelve el NODO (el formulario lo necesita para poder seguir avanzando)
-    public NodoEnlazadaSimple buscarNodoPorId(int id) {
-        NodoEnlazadaSimple actual = cabeza;
+    public NodoEnlazadoSimple buscarNodoPorId(int id) {
+        NodoEnlazadoSimple actual = cabeza;
         while (actual != null) {
             if (actual.getDato().getIdMarca() == id) {
                 return actual;
@@ -49,12 +46,12 @@ public class ListaEnlazadaSimple {
     }
 
     // BÚSQUEDA por nombre (sin distinguir mayúsculas/minúsculas)
-    public NodoEnlazadaSimple buscarNodoPorNombre(String nombre) {
+    public NodoEnlazadoSimple buscarNodoPorNombre(String nombre) {
         if (nombre == null) {
             return null;
         }
         String buscado = nombre.trim();
-        NodoEnlazadaSimple actual = cabeza;
+        NodoEnlazadoSimple actual = cabeza;
         while (actual != null) {
             if (actual.getDato().getNombreMarca().trim().equalsIgnoreCase(buscado)) {
                 return actual;
@@ -66,11 +63,34 @@ public class ListaEnlazadaSimple {
 
     // ACTUALIZACIÓN: cambia los datos del nodo que tiene ese ID
     public boolean actualizar(Marca marcaNueva) {
-        NodoEnlazadaSimple nodo = buscarNodoPorId(marcaNueva.getIdMarca());
+        NodoEnlazadoSimple nodo = buscarNodoPorId(marcaNueva.getIdMarca());
         if (nodo == null) {
             return false;
         }
         nodo.setDato(marcaNueva);
+        return true;
+    }
+
+    public boolean eliminarPorId(int id) {
+        NodoEnlazadoSimple anterior = null;
+        NodoEnlazadoSimple actual = cabeza;
+        while (actual != null && actual.getDato().getIdMarca() != id) {
+            anterior = actual;
+            actual = actual.getSiguiente();
+        }
+        if (actual == null) {
+            return false; // no hay un nodo con ese ID
+        }
+        if (anterior == null) {
+            cabeza = actual.getSiguiente(); // era la cabeza: la cabeza pasa al siguiente
+        } else {
+            anterior.setSiguiente(actual.getSiguiente()); // el anterior salta al siguiente
+        }
+        if (actual == cola) {
+            cola = anterior; // era el último: la cola retrocede un nodo
+        }
+        actual.setSiguiente(null); // el nodo eliminado queda desconectado
+        tamanio--;
         return true;
     }
 
@@ -79,5 +99,5 @@ public class ListaEnlazadaSimple {
         cola = null;
         tamanio = 0;
     }
- 
+
 }

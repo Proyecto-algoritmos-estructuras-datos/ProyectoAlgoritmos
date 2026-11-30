@@ -5,9 +5,10 @@ import interfaces.IMarcaDAO;
 import java.util.List;
 import modelo.Marca;
 import util.ListaEnlazadaSimple;
-import util.NodoEnlazadaSimple;
+import util.NodoEnlazadoSimple;
 
 public class MarcaController {
+
     private final IMarcaDAO dao;
 
     // Lista enlazada simple con las marcas (en memoria)
@@ -52,16 +53,15 @@ public class MarcaController {
     }
 
     // ===================== LISTA ENLAZADA SIMPLE =====================
-
     // Lee la BD y arma la lista: cada fila de la BD pasa a ser un nodo (al final)
     public void cargarLista() throws Exception {
         listaMarcas.vaciar();
-        for (Marca marca : dao.verTodasLasMarcas()) {
+        for (Marca marca : dao.verMarcasActivas()) {
             listaMarcas.agregarAlFinal(marca);
         }
     }
 
-    public NodoEnlazadaSimple getCabeza() {
+    public NodoEnlazadoSimple getCabeza() {
         return listaMarcas.getCabeza();
     }
 
@@ -76,12 +76,12 @@ public class MarcaController {
     }
 
     // BÚSQUEDA por ID (para la actualización)
-    public NodoEnlazadaSimple buscarNodoPorId(int id) {
+    public NodoEnlazadoSimple buscarNodoPorId(int id) {
         return listaMarcas.buscarNodoPorId(id);
     }
 
     // BÚSQUEDA por nombre
-    public NodoEnlazadaSimple buscarNodoPorNombre(String nombre) throws Exception {
+    public NodoEnlazadoSimple buscarNodoPorNombre(String nombre) throws Exception {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new Exception("Ingrese el nombre de la marca a buscar.");
         }
@@ -94,7 +94,7 @@ public class MarcaController {
             throw new Exception("Marca inválida para actualizar.");
         }
         validar(marca);
-        NodoEnlazadaSimple repetido = listaMarcas.buscarNodoPorNombre(marca.getNombreMarca());
+        NodoEnlazadoSimple repetido = listaMarcas.buscarNodoPorNombre(marca.getNombreMarca());
         if (repetido != null && repetido.getDato().getIdMarca() != marca.getIdMarca()) {
             throw new Exception("Ya existe otra marca con ese nombre.");
         }
@@ -116,4 +116,20 @@ public class MarcaController {
             throw new Exception("El país de origen no puede superar los 60 caracteres.");
         }
     }
+
+    // ELIMINACIÓN: en la BD solo cambia el estado a 0 (la fila NO se borra) y luego se
+    // quita el nodo de la lista: el nodo anterior pasa a apuntar al siguiente.
+    public Marca eliminarNodo(int id) throws Exception {
+        NodoEnlazadoSimple nodo = listaMarcas.buscarNodoPorId(id);
+        if (nodo == null) {
+            throw new Exception("No existe una marca activa con el ID " + id + ".");
+        }
+        Marca marca = nodo.getDato();
+        eliminarMarca(marca); // BD: estado = 0
+        listaMarcas.eliminarPorId(id); // lista: se desenlaza el nodo
+        return marca;
+    }
+ 
+    
+    
 }

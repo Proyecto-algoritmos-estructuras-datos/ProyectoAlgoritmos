@@ -5,13 +5,12 @@ import modelo.Marca;
 
 
 
-public class NodoEnlazadaSimple {
+public class NodoEnlazadoSimple {
 
-    
     private Marca dato;
-    private NodoEnlazadaSimple siguiente;
+    private NodoEnlazadoSimple siguiente;
  
-    public NodoEnlazadaSimple(Marca dato) {
+    public NodoEnlazadoSimple(Marca dato) {
         this.dato = dato;
         this.siguiente = null;
     }
@@ -25,11 +24,11 @@ public class NodoEnlazadaSimple {
         this.dato = dato;
     }
  
-    public NodoEnlazadaSimple getSiguiente() {
+    public NodoEnlazadoSimple getSiguiente() {
         return siguiente;
     }
  
-    public void setSiguiente(NodoEnlazadaSimple siguiente) {
+    public void setSiguiente(NodoEnlazadoSimple siguiente) {
         this.siguiente = siguiente;
     }
     
